@@ -1,0 +1,122 @@
+<!DOCTYPE html><html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nuestro One Piece es el Amor</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Comic Sans MS', cursive;
+      background: linear-gradient(135deg, #000000, #ffffff);
+      overflow: hidden;
+    }.container {
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+}
+
+h1 {
+  color: #ffd700;
+  text-shadow: 2px 2px 5px black;
+  margin-bottom: 20px;
+}
+
+.letter {
+  background: rgba(255, 255, 255, 0.9);
+  color: #000;
+  padding: 20px;
+  border-radius: 20px;
+  max-width: 500px;
+  box-shadow: 0 0 20px #ff69b4;
+  animation: fadeIn 2s ease;
+}
+
+.message {
+  margin: 20px 0;
+  font-size: 1.2em;
+}
+
+.hearts, .stars {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+
+.heart, .star {
+  position: absolute;
+  font-size: 24px;
+  animation: float 10s linear infinite;
+  color: #ff69b4;
+}
+
+.star {
+  color: #ffd700;
+  animation-duration: 12s;
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(100vh) scale(1);
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-10vh) scale(0.5);
+    opacity: 0;
+  }
+}
+
+@keyframes fadeIn {
+  from {opacity: 0;}
+  to {opacity: 1;}
+}
+
+audio {
+  display: none;
+}
+
+  </style>
+</head>
+<body>
+  <div class="hearts"></div>
+  <div class="stars"></div>  <div class="container">
+    <h1>Nuestro One Piece es el Amor 🏴‍☠️❤️</h1>
+    <div class="letter">
+      <div class="message">💖 Eres mi capitán, mi brújula, y el único tesoro que quiero encontrar ❤️‍🔥🏴‍☠️</div>
+      <div class="message">🌊 Nuestro One Piece no está en una isla... está en cada sonrisa que me das 🥺💘</div>
+      <div class="message">🗺️ Contigo navegaría mil mares sin dudarlo, porque tú eres mi verdadero rumbo 🌊💞</div>
+      <div class="message">⚔️ No importa si el mundo está en guerra... si estás conmigo, ya gané 💖🗺️</div>
+      <div class="message">☀️ Quiero pasar mis aventuras, locuras y atardeceres contigo... hasta el final del Grand Line 💑✨</div>
+    </div>
+  </div>  <audio autoplay loop>
+    <source src="https://dl.vgmdownloads.com/soundtracks/one-piece-memories-of-nobody/Binks%20no%20Sake%20%28Piano%29.mp3" type="audio/mpeg">
+  </audio>  <script>
+    function createFloaty(className, symbol) {
+      const count = 40;
+      for (let i = 0; i < count; i++) {
+        const elem = document.createElement('div');
+        elem.className = className;
+        elem.textContent = symbol;
+        elem.style.left = Math.random() * 100 + 'vw';
+        elem.style.top = Math.random() * 100 + 'vh';
+        elem.style.animationDelay = (Math.random() * 10) + 's';
+        elem.style.fontSize = (Math.random() * 20 + 10) + 'px';
+        document.querySelector(className === 'heart' ? '.hearts' : '.stars').appendChild(elem);
+      }
+    }
+
+    createFloaty('heart', '💖');
+    createFloaty('star', '✨');
+  </script></body>
+</html>
